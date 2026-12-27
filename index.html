@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Code to Video · The second cashier</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #faf7ef;
+      color: #123830;
+      font: 16px system-ui;
+      margin: auto;
+      width: min(1180px, 92vw);
+      padding: 3vh 0;
+    }
+    header,
+    footer,
+    nav,
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      font: bold 13px monospace;
+      border-bottom: 1px solid #13382f33;
+      padding: 14px 0;
+    }
+    a {
+      color: inherit;
+    }
+    h1 {
+      margin: 32px 0;
+      font-size: clamp(36px, 6vw, 76px);
+      line-height: 1;
+      letter-spacing: -0.07em;
+    }
+    span {
+      color: #af4217;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      background: white;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 3px 32px #1238300b;
+    }
+    canvas {
+      width: 100%;
+      display: block;
+    }
+    section {
+      background: #0e302a;
+      color: #fffbef;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    nav {
+      padding: 18px 5%;
+      font: 14px monospace;
+      flex-wrap: nowrap;
+    }
+    input {
+      accent-color: #df6936;
+      min-width: 0;
+      width: 100%;
+      height: 24px;
+      margin: 0;
+    }
+    button {
+      font: bold 15px system-ui;
+      padding: 13px 18px;
+      background: #ff955e;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      color: #102d27;
+      white-space: nowrap;
+    }
+    button:hover {
+      filter: brightness(1.1);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+    article {
+      padding: clamp(20px, 3vw, 38px);
+    }
+    h2 {
+      margin: 0 0 12px;
+      letter-spacing: -0.04em;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    label {
+      margin: 20px 0 5px;
+      display: block;
+      font-weight: 600;
+    }
+    output {
+      float: right;
+    }
+    #speak {
+      width: 18px;
+      vertical-align: middle;
+    }
+    #export {
+      background: #133830;
+      color: white;
+      width: 100%;
+      margin-top: 18px;
+    }
+    footer {
+      border: none;
+    }
+    #save {
+      display: block;
+      margin-top: 8px;
+    }
+    @media (max-width: 800px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        padding: 12px;
+        gap: 8px;
+        font-size: 12px;
+      }
+      button {
+        padding: 11px;
+      }
+    }
+  </style>
+  <header>
+    HK / THE BUILD ROOM
+    <a href="https://github.com/codewithimanshu/code-to-video">View source ↗</a>
+  </header>
+  <h1>Code to Video<span>.</span></h1>
+  <main>
+    <section>
+      <canvas
+        width="1920"
+        height="1080"
+        aria-label="Queue simulation comparing one and two cashiers"
+      ></canvas>
+      <nav>
+        <button id="play">Play</button
+        ><input
+          id="scrub"
+          type="range"
+          aria-label="Timeline"
+          min="0"
+          max="12"
+          step=".01"
+          value="4"
+        /><time id="clock">4/12s</time>
+      </nav>
+    </section>
+    <article>
+      <h2>The second cashier</h2>
+      <p>
+        Twelve shoppers. One line. How much time does opening another counter
+        save?
+      </p>
+      <label for="arrival">Next shopper every <output id="gap"></output></label
+      ><input type="range" id="arrival" min="1" max="5" value="2" />
+      <label for="service">Checkout takes <output id="cost"></output></label
+      ><input type="range" id="service" min="2" max="8" value="5" />
+      <p id="result" aria-live="polite"></p>
+      <label><input type="checkbox" id="speak" /> Narrate preview</label>
+      <button id="export">Export 1080p video ↓</button>
+      <p id="status" role="status">
+        12 seconds · Burned-in captions · Silent export
+      </p>
+      <a id="save" hidden></a>
+    </article>
+  </main>
+  <footer>
+    <a href="https://codewithimanshu.github.io/codewithimanshu/"
+      >← The Build Room</a
+    >
+    Himanshu Kumar · Code to Video
+  </footer>
+  <script src="studio.js"></script>
+</html>
